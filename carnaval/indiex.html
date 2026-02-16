@@ -1,0 +1,224 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnaval 2026 | Alejandro</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Righteous&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* Fondo Negro con Luces de Neón Móviles */
+            background: #050505;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Righteous', cursive;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Luces de fondo dinámicas */
+        .neon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, #ff00ff22 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, #00f2fe22 0%, transparent 50%);
+            z-index: -1;
+            animation: pulseBg 5s infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        /* Tarjeta Estilo Urban-Premium */
+        .main-card {
+            width: 90%;
+            max-width: 480px;
+            background: rgba(15, 15, 15, 0.85);
+            border: 3px solid transparent;
+            border-image: linear-gradient(45deg, #ff00ff, #00f2fe, #f6d365) 1;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            border-radius: 20px; /* Nota: border-image anula border-radius en algunos navegadores, pero da el toque tech */
+        }
+
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff, #f6d365);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            transform: rotate(-3deg);
+        }
+
+        .tagline {
+            color: #00f2fe;
+            letter-spacing: 5px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .btn-enter {
+            background: #fff;
+            color: #000;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn-enter:hover {
+            background: #ff00ff;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Contenido del Mensaje */
+        #mensaje-flow {
+            display: none;
+            text-align: left;
+            animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .texto-vip {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #eee;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff00ff;
+            padding-left: 15px;
+        }
+
+        .firma-container {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .nombre-id {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 2.2rem;
+            color: #f6d365;
+            text-shadow: 3px 3px #ff00ff;
+        }
+
+        /* Partículas de "Diamantes" */
+        .glow-particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(2px);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="neon-bg"></div>
+
+    <audio id="audio-beat" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-card">
+        <div id="pantalla-1">
+            <h1>CARNAVAL</h1>
+            <span class="tagline">2026 EDITION</span>
+            <p style="margin-bottom: 30px; font-weight: 100; color: #aaa;">Acceso exclusivo concedido por:</p>
+            <button class="btn-enter" onclick="activarShow()">START BEAT</button>
+        </div>
+
+        <div id="mensaje-flow">
+            <h2 style="color: #ff00ff; margin-bottom: 15px;">¡Oye, Familia! 🔥</h2>
+            <div class="texto-vip">
+                <p>El Carnaval ya está aquí y el cuerpo lo sabe. No es solo una fiesta, es la energía, el flow y las ganas de disfrutar la vida al máximo.</p>
+                <br>
+                <p>Espero que este mensaje te encuentre con ganas de bailar y sonreír. Que el ritmo de los tambores te traiga puras cosas buenas y que la alegría de estas fechas te dure todo el año.</p>
+                <br>
+                <p>¡Pásalo increíble, disfruta con los tuyos y que no falte el brillo! Estamos en modo celebración total.</p>
+            </div>
+
+            <div class="firma-container">
+                <p style="font-size: 0.8rem; text-transform: uppercase; color: #00f2fe;">Directo desde el VIP,</p>
+                <span class="nombre-id">Alejandro ✨👑</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function activarShow() {
+            const track = document.getElementById('audio-beat');
+            track.play();
+
+            document.getElementById('pantalla-1').style.display = 'none';
+            document.getElementById('mensaje-flow').style.display = 'block';
+
+            // Explosión de confeti NEÓN
+            const end = Date.now() + (15 * 1000);
+            const colors = ['#ff00ff', '#00f2fe', '#f6d365', '#ffffff'];
+
+            (function frame() {
+              confetti({
+                particleCount: 4,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: colors
+              });
+              confetti({
+                particleCount: 4,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: colors
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+
+            // Crear partículas de brillo constante
+            setInterval(createGlow, 150);
+        }
+
+        function createGlow() {
+            const p = document.createElement('div');
+            p.className = 'glow-particle';
+            const size = Math.random() * 5 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            p.style.opacity = Math.random();
+            document.body.appendChild(p);
+            
+            setTimeout(() => p.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
